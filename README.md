@@ -176,7 +176,7 @@ LIMIT 25;
 
 - Code-First Visualization Beats Traditional BI: Programmatic charting libraries (Matplotlib, ggplot2, Plotly at $174,000) out-earn traditional enterprise BI tools on this list (MicroStrategy at $138,750), while core tools like SQL and Tableau do not appear in the top 25 due to high volume across mid-range salaries.
 
-![Highest Paying Skills](assets\highest_paying_skills.png)
+![Highest Paying Skills](assets/highest_paying_skills.png)
 
 ### 5. What are the most optimal skills to learn or improve on
 
@@ -228,7 +228,7 @@ LIMIT 25;
 
 - Office Suite Tools Drag Down Average Pay: While Excel (48), PowerPoint (14), and Word (12) appear frequently, they sit at the bottom of the salary spectrum ($96,839 – $104,373).
 
-![Optimal Skills](assets\optimal_skills.png)
+![Optimal Skills](assets/optimal_skills.png)
 
 # What I Learned
 
