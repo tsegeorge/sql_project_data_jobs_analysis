@@ -59,21 +59,22 @@ All 10 roles sit within a tight $15,000 band between $170,000 and $185,000 per y
 **Employers Hiring**
 
 - Repeat Hirer: Uber is the only employer with two roles in the top 10, both listed at $184,000 (posted in July and October 2023).
-- Tech & Cloud Tilt: High-paying remote roles in this slice skew toward tech, AI, cloud/networking, and digital health companies, with the top four spots averaging $182,125.
+- Tech & Cloud Tilt: High paying remote roles in this slice skew toward tech, AI, cloud/networking, and digital health companies, with the top four spots averaging $182,125.
 
 ### 2. Top Skills Required for the Highest-Paying Senior Data Analyst Jobs
 
-To identify the most in-demand skills for high-paying Senior Data Analyst roles, I used a Common Table Expression (CTE) to extract the top 10 highest-paying remote Senior Data Analyst positions from the previous query. I then joined the job postings with the skills tables to identify the specific skills required for each role.
+To identify the most in-demand skills for high paying Senior Data Analyst roles, I used a Common Table Expression (CTE) to extract the top 10 highest paying remote Senior Data Analyst positions from the previous query. I then joined the job postings with the skills tables to identify the specific skills required for each role.
 
 This analysis highlights the technical skills most frequently requested by employers offering the highest salaries, helping job seekers understand which skills to prioritise when developing their skill sets to pursue higher-paying opportunities.
 
-Key insights:
+**Key insights:**
+
 - SQL is the most essential skill, appearing in all 10 job postings.
 - Python is highly sought after, appearing in 8 out of 10 postings.
 - Tableau is the most frequently requested BI tool, appearing in 6 postings.
 - R appears in 5 postings and is often listed alongside Python.
 
-Overall takeaway: SQL and Python form the core technical skill set for high-paying Senior Data Analyst roles, while Tableau provides a valuable business intelligence skill. Developing these skills can help job seekers better position themselves for competitive opportunities.
+**Overall takeaway:** SQL and Python form the core technical skill set for high-paying Senior Data Analyst roles, while Tableau provides a valuable business intelligence skill. Developing these skills can help job seekers better position themselves for competitive opportunities.
 
 ```sql
 WITH top_paying_jobs AS (
@@ -105,7 +106,160 @@ ORDER BY salary_year_avg DESC;
 ```
 ### 3. Top demanded skills required for the Senior Data Analyst Role
 
+To identify the core technical skills required for remote Senior Data Analyst roles, I queried the job postings dataset to rank the top five most frequently requested skills across all remote listings. By joining the job postings table with the skill mapping tables ```skills_job_dim``` and ```skills_dim```, this analysis highlights which tools employers prioritize most revealing:
+
+- SQL as the clear foundational requirement (appearing in 1,724 postings), 
+- Followed closely is Python (1,054)
+- Tableau (999)
+- Excel (700)
+- R (514)
+
+```sql
+SELECT
+    skills,
+    COUNT(skills_job_dim.job_id) AS demand_count
+FROM job_postings_fact
+INNER JOIN skills_job_dim 
+    ON job_postings_fact.job_id = skills_job_dim.job_id
+INNER JOIN skills_dim 
+    ON skills_job_dim.skill_id = skills_dim.skill_id
+WHERE 
+    job_title_short = 'Senior Data Analyst'
+    AND job_work_from_home = TRUE
+GROUP BY skills
+ORDER BY demand_count DESC
+LIMIT 5;
+```
+
+Key Insights for Senior Data Analysts
+
+- SQL is the undisputed baseline: At 1,724 mentions, SQL accounts for 34.5% of all top-5 skill demand—63.6% higher than Python (#2) and 3.35× higher than R (#5).
+
+- Python and Tableau form a tight #2 – #3 tier: Python (1,054) and Tableau (999) are separated by just 55 mentions (about 5.2%), together representing 41.1% of the top-5 total and highlighting the pairing of programmatic data manipulation/scripting with visual BI storytelling.
+
+- Excel remains relevant alongside scripting: Excel (700 mentions, 14.0% of the top 5) still holds a solid fourth place, showing that senior analysts frequently use spreadsheets for quick ad-hoc checks, stakeholder sharing, or modeling.
+
+- R trails Python as a secondary statistical language: R (514 mentions, 10.3% of the top 5) ranks fifth at roughly 48.8% of Python's demand count—useful in statistical or research-heavy teams, though less broadly requested than Python in this remote Senior Data Analyst slice.
+
+![Top 5 Demanded Skills](assets\demanded_skills_top_5.png)
+
+
+### 4. Top paying skills for the Senior Data Analyst Role
+
+To uncover which technical skills command the highest compensation for remote Senior Data Analyst roles, I analysed the average yearly salaries associated with each skill across remote job postings with disclosed pay. By joining the job postings dataset with ```skills_job_dim``` and ```skills_dim```.
+
+The results show a distinct shift away from everyday BI tools toward specialised software engineering, AI, and programmatic visualization stacks led by Keras, CSS, Angular, and FastAPI tied at the top ($185,000), followed closely by systems languages like Go, Rust, and Scala ($178,500), and code-based plotting libraries such as Matplotlib, ggplot2, and Plotly ($174,000).
+
+```sql
+SELECT
+    skills,
+    ROUND(AVG(salary_year_avg), 0) AS avg_salary
+FROM job_postings_fact
+INNER JOIN skills_job_dim 
+    ON job_postings_fact.job_id = skills_job_dim.job_id
+INNER JOIN skills_dim 
+    ON skills_job_dim.skill_id = skills_dim.skill_id
+WHERE
+    job_title_short = 'Senior Data Analyst'
+    AND salary_year_avg IS NOT NULL
+    AND job_work_from_home = TRUE
+GROUP BY skills
+ORDER BY avg_salary DESC
+LIMIT 25;
+```
+
+**Key Takeaways**
+
+- Single-Posting Outliers at the Top: Notice how the top three salary tiers match exact figures from your earlier top-10 jobs table—$185,000 (Patterned Learning AI: keras, css, angular, fastapi), $178,500 (Fastly: golang, rust, scala), and $174,000 (AT&T: matplotlib, ggplot2, plotly).
+
+- Engineering & Full-Stack Hybrid Skills Pay a Premium: Roles blending analytics with API/web development (FastAPI, Angular, Flask) or compiled/systems programming (Go, Rust, Scala) cluster well above $170k.
+
+- Code-First Visualization Beats Traditional BI: Programmatic charting libraries (Matplotlib, ggplot2, Plotly at $174,000) out-earn traditional enterprise BI tools on this list (MicroStrategy at $138,750), while core tools like SQL and Tableau do not appear in the top 25 due to high volume across mid-range salaries.
+
+![Highest Paying Skills](assets\highest_paying_skills.png)
+
+### 5. What are the most optimal skills to learn or improve on
+
+To pinpoint the most optimal skills for remote Senior Data Analyst roles balancing strong market demand with high earning potential. I combined demand counts and average yearly salaries for all skills appearing in more than 10 remote postings with disclosed compensation ```HAVING COUNT(skills_job_dim.job_id) > 10```. 
+
+Filtering out low volume outliers reveals the true sweet spot for career growth: 
+
+- Core analytical tools like SQL (127 postings, $116,606 avg.),
+- Tableau (80 postings, $116,714 avg.)
+- Python (72 postings, $121,678 avg.) 
+
+The above skills looks to deliver both broad job security and strong pay.
+
+Specialised modern data stack tools such as 
+- Looker (32 postings, $124,181 avg.)
+- Snowflake (26 postings, $119,410 avg.)
+- Go (13 postings, $125,957 avg.) 
+
+These offer the highest salary premiums among established skills.
+
+```sql
+SELECT 
+    skills_dim.skill_id,
+    skills_dim.skills,
+    COUNT(skills_job_dim.job_id) AS demand_count,
+    ROUND(AVG(job_postings_fact.salary_year_avg),0) AS avg_salary
+FROM job_postings_fact
+INNER JOIN skills_job_dim
+    ON job_postings_fact.job_id = skills_job_dim.job_id
+INNER JOIN skills_dim
+    ON skills_job_dim.skill_id = skills_dim.skill_id
+WHERE 
+    job_title_short = 'Senior Data Analyst'
+    AND salary_year_avg IS NOT NULL
+    AND job_work_from_home = TRUE
+GROUP BY skills_dim.skill_id
+HAVING COUNT(skills_job_dim.job_id) > 10
+ORDER BY
+    demand_count DESC,
+    avg_salary DESC
+LIMIT 25;
+```
+
+**Key Takeaways**
+
+- The "Optimal" Top-Right Quadrant (High Demand + Above-Median Pay): Python ($121,678), R ($117,872), Tableau ($116,714), and SQL ($116,606) all sit above both the median demand (26) and median salary ($113,151), making them the safest, highest-ROI investments.
+
+- Highest-Paying Cloud & Modern BI Differentiators: Looker ($124,181 across 32 postings) and Snowflake ($119,410 across 26 postings) out-earn traditional BI peers like Power BI ($111,199) and Excel ($104,373) by roughly $8,000–$20,000 per year.
+
+- Office Suite Tools Drag Down Average Pay: While Excel (48), PowerPoint (14), and Word (12) appear frequently, they sit at the bottom of the salary spectrum ($96,839 – $104,373).
+
+![Optimal Skills](assets\optimal_skills.png)
 
 # What I Learned
 
+Throughout this project, I have significantly expanded my SQL capabilities:
+
+- Complex Query Writing: Developed proficiency in advanced SQL, including joining multiple tables and utilizing WITH clauses (Common Table Expressions) to structure temporary datasets.
+
+- Data Aggregation: Gained strong experience using GROUP BY alongside aggregate functions like COUNT() and AVG() to summarize and analyze data effectively.
+
+- Analytical Problem-Solving: Strengthened my ability to translate real-world business questions into actionable, data-driven SQL queries.
+
 # Conclusions
+
+### Key Insights
+
+1. Top-Paying Remote Roles: Compensation for remote data analyst positions spans a broad range, reaching up to $650,000 annually.
+
+2. Core Technical Requirements: The highest-earning roles consistently require advanced SQL proficiency, establishing it as a foundational skill for maximizing earning potential.
+
+3. Market Demand: SQL ranks as the most requested skill across data analyst job postings, making it essential for candidates entering or advancing in the field.
+
+4. High-Value Niche Expertise: Specialized technologies such as SVN and Solidity command the highest average salaries, reflecting a strong market premium for niche technical skills.
+
+5. Highest Return on Investment: Combining strong employer demand with competitive average pay, SQL offers the greatest overall market value for data analysts looking to optimize their skill set.
+
+### Closing Thoughts
+
+This project strengthened my technical proficiency in SQL while providing actionable insights into the data analyst job market.
+
+- The resulting analysis serves as a practical framework for prioritizing skill development and focusing job search strategies.
+
+- By targeting skills that balance strong employer demand with competitive compensation, aspiring data analysts can effectively position themselves in a competitive landscape.
+
+- Ultimately, these findings underscore the value of continuous learning and adapting to evolving industry trends within data analytics.
