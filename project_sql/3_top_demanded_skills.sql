@@ -2,7 +2,7 @@
 Question: What are the most in-demand skills for a Senior Data Analyst?
 - Join job postings to inner join table similar to '2_top_paying_job_skills'.
 - Identify the top 5 in-demand skills for a Senior Data Analyst.
-- Focus on all job postings.
+- Focus on all remote job postings.
 - Why? Retrieves the top 5 skills with the highest demand in the job market, providing insights into the most valuable skills for job seekers.
 */
 
