@@ -148,7 +148,7 @@ Key Insights for Senior Data Analysts
 
 To uncover which technical skills command the highest compensation for remote Senior Data Analyst roles, I analysed the average yearly salaries associated with each skill across remote job postings with disclosed pay. By joining the job postings dataset with ```skills_job_dim``` and ```skills_dim```.
 
-The results show a distinct shift away from everyday BI tools toward specialised software engineering, AI, and programmatic visualization stacks led by Keras, CSS, Angular, and FastAPI tied at the top ($185,000), followed closely by systems languages like Go, Rust, and Scala ($178,500), and code-based plotting libraries such as Matplotlib, ggplot2, and Plotly ($174,000).
+The results show a distinct shift away from everyday BI tools toward specialised software engineering, AI, and programmatic visualisation stacks led by Keras, CSS, Angular, and FastAPI tied at the top ($185,000), followed closely by systems languages like Go, Rust, and Scala ($178,500), and code-based plotting libraries such as Matplotlib, ggplot2, and Plotly ($174,000).
 
 ```sql
 SELECT
@@ -244,15 +244,15 @@ Throughout this project, I have significantly expanded my SQL capabilities:
 
 ### Key Insights
 
-1. Top-Paying Remote Roles: Compensation for remote data analyst positions spans a broad range, reaching up to $650,000 annually.
+1. **Top-Paying Remote Roles:** Compensation for remote Senior Data Analyst positions spans a broad range, reaching up to $1850,000 annually.
 
-2. Core Technical Requirements: The highest-earning roles consistently require advanced SQL proficiency, establishing it as a foundational skill for maximizing earning potential.
+2. **Core Technical Requirements:** The highest-earning roles consistently require advanced SQL proficiency, establishing it as a foundational skill for maximizing earning potential.
 
-3. Market Demand: SQL ranks as the most requested skill across data analyst job postings, making it essential for candidates entering or advancing in the field.
+3. **Market Demand:** SQL ranks as the most requested skill across data analyst job postings, making it essential for candidates entering or advancing in the field.
 
-4. High-Value Niche Expertise: Specialized technologies such as SVN and Solidity command the highest average salaries, reflecting a strong market premium for niche technical skills.
+4. ***High-Value Niche Expertise:** Specialised technologies such as GO and Looker command the highest average salaries, reflecting a strong market premium for niche technical skills.
 
-5. Highest Return on Investment: Combining strong employer demand with competitive average pay, SQL offers the greatest overall market value for data analysts looking to optimize their skill set.
+5. **Highest Return on Investment:** Combining strong employer demand with competitive average pay, SQL offers the greatest overall market value for Data Analysts looking to optimise their skill set.
 
 ### Closing Thoughts
 
