@@ -141,7 +141,7 @@ Key Insights for Senior Data Analysts
 
 - R trails Python as a secondary statistical language: R (514 mentions, 10.3% of the top 5) ranks fifth at roughly 48.8% of Python's demand count—useful in statistical or research-heavy teams, though less broadly requested than Python in this remote Senior Data Analyst slice.
 
-![Top 5 Demanded Skills](assets\demanded_skills_top_5.png)
+![Top 5 Demanded Skills](assets/demanded_skills_top_5.png)
 
 
 ### 4. Top paying skills for the Senior Data Analyst Role
