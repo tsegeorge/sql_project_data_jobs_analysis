@@ -4,7 +4,7 @@ Dive into the data job market. Focusing on Senior Data Analyst roles, this proje
 SQL queries? - Check them out here: [project_sql folder](/project_sql/)
 
 # Background
-Driven by the quest to showcase my SQL and analysis skills this project was born from a data set online. The skills and techniques used can be applied to a wide range of analysis that requires the use of SQL.
+Driven by the quest to showcase my SQL and analysis skills this project was born from a data set supplied by Luke Barousse. The skills and techniques used can be applied to a wide range of analysis that requires the use of SQL.
 
 ### The questions I wanted to answer through my SQL queries were:
 1. What are the top paying Senior Data Analyst jobs on the market in 2023.
