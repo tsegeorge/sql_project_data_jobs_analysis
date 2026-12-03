@@ -296,7 +296,7 @@ Throughout this project, I have significantly expanded my SQL capabilities:
 
 3. **Market Demand:** SQL ranks as the most requested skill across data analyst job postings, making it essential for candidates entering or advancing in the field.
 
-4. ***High-Value Niche Expertise:** Specialised technologies such as GO and Looker command the highest average salaries, reflecting a strong market premium for niche technical skills.
+4. **High-Value Niche Expertise:** Specialised technologies such as GO and Looker command the highest average salaries, reflecting a strong market premium for niche technical skills.
 
 5. **Highest Return on Investment:** Combining strong employer demand with competitive average pay, SQL offers the greatest overall market value for Data Analysts looking to optimise their skill set.
 
