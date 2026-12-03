@@ -106,7 +106,7 @@ ORDER BY salary_year_avg DESC;
 ```
 ### 3. Top demanded skills required for the Senior Data Analyst Role
 
-To identify the core technical skills required for remote Senior Data Analyst roles, I queried the job postings dataset to rank the top five most frequently requested skills across all remote listings. By joining the job postings table with the skill mapping tables ```skills_job_dim``` and ```skills_dim```, this analysis highlights which tools employers prioritize most revealing:
+To identify the core technical skills required for remote Senior Data Analyst roles, I queried the job postings dataset to rank the top five most frequently requested skills across all remote listings. By joining the job postings table with the skill mapping tables ```skills_job_dim``` and ```skills_dim```, this analysis highlights which tools employers prioritise most:
 
 - SQL as the clear foundational requirement (appearing in 1,724 postings), 
 - Followed closely is Python (1,054)
@@ -174,7 +174,7 @@ LIMIT 25;
 
 - Engineering & Full-Stack Hybrid Skills Pay a Premium: Roles blending analytics with API/web development (FastAPI, Angular, Flask) or compiled/systems programming (Go, Rust, Scala) cluster well above $170k.
 
-- Code-First Visualization Beats Traditional BI: Programmatic charting libraries (Matplotlib, ggplot2, Plotly at $174,000) out-earn traditional enterprise BI tools on this list (MicroStrategy at $138,750), while core tools like SQL and Tableau do not appear in the top 25 due to high volume across mid-range salaries.
+- Code-First Visualisation Beats Traditional BI: Programmatic charting libraries (Matplotlib, ggplot2, Plotly at $174,000) out-earn traditional enterprise BI tools on this list (MicroStrategy at $138,750), while core tools like SQL and Tableau do not appear in the top 25 due to high volume across mid-range salaries.
 
 ![Highest Paying Skills](assets/highest_paying_skills.png)
 
@@ -234,9 +234,9 @@ LIMIT 25;
 
 Throughout this project, I have significantly expanded my SQL capabilities:
 
-- Complex Query Writing: Developed proficiency in advanced SQL, including joining multiple tables and utilizing WITH clauses (Common Table Expressions) to structure temporary datasets.
+- Complex Query Writing: Developed proficiency in advanced SQL, including joining multiple tables and utilising WITH clauses (Common Table Expressions) to structure temporary datasets.
 
-- Data Aggregation: Gained strong experience using GROUP BY alongside aggregate functions like COUNT() and AVG() to summarize and analyze data effectively.
+- Data Aggregation: Gained strong experience using GROUP BY alongside aggregate functions like COUNT() and AVG() to summarise and analyse data effectively.
 
 - Analytical Problem-Solving: Strengthened my ability to translate real-world business questions into actionable, data-driven SQL queries.
 
@@ -246,7 +246,7 @@ Throughout this project, I have significantly expanded my SQL capabilities:
 
 1. **Top-Paying Remote Roles:** Compensation for remote Senior Data Analyst positions spans a broad range, reaching up to $1850,000 annually.
 
-2. **Core Technical Requirements:** The highest-earning roles consistently require advanced SQL proficiency, establishing it as a foundational skill for maximizing earning potential.
+2. **Core Technical Requirements:** The highest-earning roles consistently require advanced SQL proficiency, establishing it as a foundational skill for maximising earning potential.
 
 3. **Market Demand:** SQL ranks as the most requested skill across data analyst job postings, making it essential for candidates entering or advancing in the field.
 
@@ -258,7 +258,7 @@ Throughout this project, I have significantly expanded my SQL capabilities:
 
 This project strengthened my technical proficiency in SQL while providing actionable insights into the data analyst job market.
 
-- The resulting analysis serves as a practical framework for prioritizing skill development and focusing job search strategies.
+- The resulting analysis serves as a practical framework for prioritising skill development and focusing job search strategies.
 
 - By targeting skills that balance strong employer demand with competitive compensation, aspiring data analysts can effectively position themselves in a competitive landscape.
 
